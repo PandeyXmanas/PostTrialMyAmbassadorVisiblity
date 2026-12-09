@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSA Product Trial — Submission Helper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { display: flex; flex-direction: column; height: 100vh; background: #f8f9fa; }
+
+    /* Sticky Ambassador Quick-Copy Bar */
+    .helper-bar {
+      background: #ffffff;
+      border-bottom: 3px solid #4285F4;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      z-index: 10;
+    }
+    .info-text { font-size: 13px; color: #3c4043; }
+    .info-text strong { color: #1a73e8; }
+
+    .copy-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .copy-btn {
+      background: #e8f0fe;
+      color: #1967d2;
+      border: 1px solid #d2e3fc;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: #d2e3fc; }
+    .copy-btn.copied { background: #e6f4ea; color: #137333; border-color: #ceead6; }
+
+    /* Embedded Form Container */
+    iframe { flex: 1; width: 100%; border: none; }
+  </style>
+</head>
+<body>
+
+  <div class="helper-bar">
+    <div class="info-text">
+      <strong>Tap to copy</strong> Ambassador details &amp; use the <strong>same Gmail</strong> as your Pre-Survey:
+    </div>
+    <div class="copy-group">
+      <button class="copy-btn" onclick="copyText('Manas Pandey', this)">Copy Name: Manas Pandey</button>
+      <button class="copy-btn" onclick="copyText('manaspandey7280@gmail.com', this)">Copy Email</button>
+      <button class="copy-btn" onclick="copyText('14611', this)">Copy GID: 14611</button>
+    </div>
+  </div>
+
+  <iframe src="https://producttrialfeedback.geministudentambassador.com" title="Participant Feedback Form"></iframe>
+
+  <script>
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const original = btn.innerText;
+      btn.innerText = "Copied ✓";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.innerText = original;
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
